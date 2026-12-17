@@ -3,7 +3,7 @@
 const cfg=window.ELEVATE_CONFIG, $=id=>document.getElementById(id);
 const regions=['Andalucía','Aragón','Asturias','Baleares','Cantabria','Castilla y León','Valencia'];
 const app=new msal.PublicClientApplication({auth:{clientId:cfg.clientId,authority:`https://login.microsoftonline.com/${cfg.tenantId}`,redirectUri:cfg.redirectUri},cache:{cacheLocation:'sessionStorage'}});
-const scopes=['User.Read','Files.Read']; let records=[],history=[];
+const scopes=['User.Read','Files.ReadWrite']; let records=[],history=[];
 const status=s=>{$('status').textContent=s};
 function normalize(s){return String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()}
 function value(rows,label){const row=rows.find(r=>normalize(r[0])===normalize(label));return row?row[1]:null}
