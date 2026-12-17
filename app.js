@@ -6,7 +6,7 @@
   const regions = ['Andalucía','Aragón','Asturias','Baleares','Cantabria','Castilla y León','Valencia'];
   const driveId = 'b!BIXCL1MDU0i0jAgA0c5tXl5pED_izBNCkfvQNpGZYqKJUZ-yAuxDSYmBgzWRdThd';
   const itemId = '013FIJZABZ2IPIFS7XPFAZQBB2N2C4X6C6';
-  const scopes = ['User.Read','Files.ReadWrite'];
+  const scopes = ['User.Read', 'Files.Read.All', 'Files.ReadWrite'];
   let records = [], history = [];
   const msalApp = new msal.PublicClientApplication({
     auth: { clientId: cfg.clientId, authority: `https://login.microsoftonline.com/${cfg.tenantId}`, redirectUri: cfg.redirectUri },
